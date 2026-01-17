@@ -1,0 +1,20 @@
+{
+  "name": "pact",
+  "version": "0.1.0",
+  "description": "PACT — Pair-AI Contract Toolkit (desktop IDE)",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "author": "Nik Ivancic",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "lint": "echo \"(lint later)\"",
+    "clean": "rm -rf pact/storage"
+  },
+  "dependencies": {
+    "electron": "^30.0.0",
+    "openai": "^4.0.0"
+  }
+}

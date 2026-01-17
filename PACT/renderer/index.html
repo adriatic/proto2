@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>PACT</title>
+    <link rel="stylesheet" href="./pact_ui.css" />
+    <!-- If you already wired Monaco per your PDF, keep your loader scripts here. -->
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="left">
+          <strong>PACT</strong>
+          <span id="status" class="muted">disconnected</span>
+        </div>
+        <div class="right">
+          <span class="muted">Session:</span>
+          <code id="sessionId">—</code>
+          <button id="newSessionBtn" title="New session">New</button>
+          <button id="forkBtn" title="Fork session">Fork</button>
+          <button id="stateBtn" title="Show state">State</button>
+          <button id="contractBtn" title="Show contract">Contract</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="pane editor">
+          <div class="paneTitle">Editor (placeholder)</div>
+          <textarea id="editorText" spellcheck="false">// Monaco goes here later.</textarea>
+        </section>
+
+        <section class="pane chat">
+          <div class="paneTitle">Chat</div>
+          <div id="chatLog" class="chatLog"></div>
+
+          <div class="composer">
+            <textarea id="chatInput" rows="2" placeholder="Type a message…"></textarea>
+            <button id="sendBtn">Send</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
