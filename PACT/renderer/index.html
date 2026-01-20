@@ -2,10 +2,29 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self' http://127.0.0.1:8787;
+        script-src 'self' 'unsafe-inline' http://127.0.0.1:8787;
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data:;
+        connect-src 'self' http://127.0.0.1:8787;
+      "
+    />
     <title>PACT</title>
     <link rel="stylesheet" href="./pact_ui.css" />
+
+    <!-- Marked (UMD) served by the PACT server; defines window.marked -->
+    <script
+      src="http://127.0.0.1:8787/static/marked.js"
+      onload="console.log('[PACT] marked loaded?', !!window.marked)"
+      onerror="console.error('[PACT] marked failed to load')"
+    ></script>
+
     <!-- If you already wired Monaco per your PDF, keep your loader scripts here. -->
   </head>
+
   <body>
     <div id="app">
       <header>
@@ -26,21 +45,48 @@
       <main>
         <section class="pane editor">
           <div class="paneTitle">Editor (placeholder)</div>
-          <textarea id="editorText" spellcheck="false">// Monaco goes here later.</textarea>
+          <textarea id="editorText" spellcheck="false">
+// Monaco goes here later.</textarea
+          >
         </section>
 
         <section class="pane chat">
-          <div class="paneTitle">Chat</div>
-          <div id="chatLog" class="chatLog"></div>
+          <div class="paneTitle">
+            <div>Chat</div>
+          </div>
 
-          <div class="composer">
-            <textarea id="chatInput" rows="2" placeholder="Type a message…"></textarea>
-            <button id="sendBtn">Send</button>
+          <!-- Chat view -->
+          <div id="chatView" class="view active">
+            <div id="chatLog" class="chatLog"></div>
+
+            <div class="composer">
+              <textarea
+                id="chatInput"
+                rows="2"
+                placeholder="Type a message…"
+              ></textarea>
+              <button id="stopBtn" disabled>Stop</button>
+              <button id="sendBtn">Send</button>
+            </div>
+          </div>
+
+          <!-- Side panel view (state/contract) -->
+          <div id="panelView" class="view">
+            <div class="panelHeader">
+              <div id="panelTitle" class="panelTitleText">STATE</div>
+              <div class="panelHeaderBtns">
+                <button id="panelRefreshBtn">Refresh</button>
+                <button id="panelCloseBtn">Close</button>
+              </div>
+            </div>
+
+            <pre id="panelBody" class="panelBody"></pre>
           </div>
         </section>
       </main>
     </div>
 
+    <!-- Main renderer logic (load once) -->
     <script type="module" src="./renderer.js"></script>
   </body>
 </html>

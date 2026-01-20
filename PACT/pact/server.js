@@ -13,6 +13,14 @@ import {
 } from "./storage.js";
 import { streamOpenAIResponseSSE } from "./openai_stream.js";
 
+import fs from "node:fs/promises";
+
+async function serveFile(res, fileUrl, contentType) {
+  const buf = await fs.readFile(fileUrl);
+  res.writeHead(200, { "content-type": contentType });
+  res.end(buf);
+}
+
 function json(res, code, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(code, { "content-type": "application/json" });
@@ -137,8 +145,31 @@ export function startPactServer({ port = 8787 } = {}) {
         return;
       }
 
+      // GET /static/marked.min.js
+      if (req.method === "GET" && path === "/static/marked.js") {
+        const fs = await import("node:fs/promises");
+        const base = new URL("../", import.meta.url); // project root (PACT/)
+        const fileUrl = new URL("node_modules/marked/lib/marked.umd.js", base);
+        const js = await fs.readFile(fileUrl, "utf8");
+        res.writeHead(200, {
+          "content-type": "application/javascript; charset=utf-8",
+        });
+        res.end(js);
+        return;
+      }
+
       json(res, 404, { error: "Not found" });
     } catch (e) {
+      if (res.headersSent) {
+        // We might be mid-SSE (/chat). Send an SSE error event instead of JSON.
+        try {
+          res.write(
+            `event: error\ndata: ${JSON.stringify({ error: String(e?.message || e) })}\n\n`,
+          );
+          res.end();
+        } catch {}
+        return;
+      }
       json(res, 500, { error: String(e?.message || e) });
     }
   });

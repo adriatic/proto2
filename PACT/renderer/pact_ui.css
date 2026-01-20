@@ -109,3 +109,108 @@ main {
   font-family: inherit;
 }
 
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#stopBtn {
+  min-width: 72px;
+}
+
+.paneTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panelTabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab {
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.tab.active {
+  border-color: #3a4a65;
+}
+
+.view {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.view.active {
+  display: flex;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-top: 1px solid #1f2a37;
+  border-bottom: 1px solid #1f2a37;
+  background: #0b0f14;
+}
+
+.panelTitleText {
+  font-weight: 600;
+}
+
+.panelBody {
+  flex: 1;
+  margin: 0;
+  padding: 12px;
+  background: #0b1220;
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.35;
+  border: none;
+}
+
+.codeBlock {
+  margin: 10px 0;
+  border: 1px solid #223047;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b1220;
+}
+
+.codeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #0b0f14;
+  border-bottom: 1px solid #223047;
+  color: #9aa4b2;
+}
+
+.codeHeader button {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.codeBlock pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.codeBlock code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+
+
+
